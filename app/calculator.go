@@ -27,21 +27,39 @@ func divide(a, b float64) (float64, error) {
 	return a / b, nil
 }
 
-func fibonanci(n float64) (float64) {
-	if n <= 1{
+func fibonanci(n float64) float64 {
+	if n <= 1 {
 		return 1
 	}
 	return fibonanci(n-1) + fibonanci(n-2)
 }
 
 func squrt(n, res float64) (float64, error) {
-	if res > n / 2 {
+	if res > n/2 {
 		return n, errors.New("error: cannot found square root of")
 	}
-	if res * res == n {
+	if res*res == n {
 		return res, nil
 	}
-	return squrt(n, res + 1)
+	return squrt(n, res+1)
+}
+
+func is_prime(n, res float64) bool {
+	if n == 0 || n == 1 {
+		return true
+	}
+
+	if res == n {
+		return true
+	}
+
+	a := int(n) % int(res)
+
+	if a == 0 {
+		return false
+	}
+
+	return is_prime(n, res+1)
 }
 
 func calculator() error {
@@ -53,11 +71,11 @@ func calculator() error {
 		inputa = inputa[:len(inputa)-1]
 		a, _ := strconv.ParseFloat(inputa, 64)
 
-		fmt.Print("Input operator [add|sub|multiple|divide|fibonanci|squrt]: ")
+		fmt.Print("Input operator [add|sub|multiple|divide|fibonanci|squrt|is_prime]: ")
 		operator, _ := reader.ReadString('\n')
 		operator = operator[:len(operator)-1] // Remove newline character
 
-		if operator == "fibonanci"{
+		if operator == "fibonanci" {
 			fmt.Printf("Result: %f\n", fibonanci(a))
 			continue
 		} else if operator == "squrt" {
@@ -70,7 +88,17 @@ func calculator() error {
 				fmt.Printf("Result: %f\n", res)
 				continue
 			}
+		} else if operator == "is_prime" {
+			res := is_prime(a, 2)
+			if res {
+				fmt.Println("Prime number")
+				continue
+			} else {
+				fmt.Println("Not prime number")
+				continue
+			}
 		}
+
 		fmt.Print("Input second number (b): ")
 		inputb, _ := reader.ReadString('\n')
 		inputb = inputb[:len(inputb)-1]
